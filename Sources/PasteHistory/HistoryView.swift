@@ -63,6 +63,7 @@ struct HistoryView: View {
                 Text(store.message.isEmpty ? "历史 \(store.history.clips.filter { !$0.pinned }.count)/100 · 收藏 \(store.history.clips.filter { $0.pinned }.count) · \(store.paused ? "已暂停" : "本机存储")" : store.message)
                     .lineLimit(1).help(store.message)
                 Spacer(minLength: 12)
+                Text(AppVersion.label).help("Paste History \(AppVersion.detail)")
                 Text("← → 选择   ↵ 粘贴   ⌘1–9 快选   esc 收起")
             }.font(.system(size: 10)).foregroundStyle(.secondary).padding(.horizontal, 20).padding(.vertical, 9)
         }
@@ -97,6 +98,8 @@ struct HistoryView: View {
             categoryButton("图片", title: "图片", color: .green)
             Spacer(minLength: 0)
             Menu {
+                Text("Paste History \(AppVersion.detail)")
+                Divider()
                 Toggle("暂停记录", isOn: $store.paused)
                 Button("打开辅助功能设置…") { store.openAccessibilitySettings() }
                 Button("重新检测权限") { store.recheckAccessibility() }

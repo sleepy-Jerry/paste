@@ -2,6 +2,10 @@
 
 原生 macOS 剪贴板历史工具，交互参考 [Paste](https://pasteapp.io/mac)。SwiftUI + AppKit，无第三方依赖，macOS 14+。
 
+版本号显示在底部状态栏，更多菜单显示完整版本和构建号。发布时统一修改 `Resources/Info.plist` 的 `CFBundleShortVersionString` 和 `CFBundleVersion`；直接 `swift run` 时显示“开发版”。
+
+应用图标源图为 `Resources/AppIcon.png`，构建脚本自动生成各尺寸及 `AppIcon.icns` 并打包。图标使用内置 ImageGen 生成，提示词见 `Resources/AppIcon-prompt.txt`。
+
 ## 运行
 
 ```sh
