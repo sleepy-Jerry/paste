@@ -1,6 +1,6 @@
 # Paste History
 
-原生 macOS 剪贴板历史工具，交互参考 [Paste](https://pasteapp.io/mac)。SwiftUI + AppKit，无第三方依赖，macOS 14+。
+原生 macOS 剪贴板历史工具，交互参考 [Paste](https://pasteapp.io/mac)。SwiftUI + AppKit，无第三方依赖，macOS 14+，支持 Intel 和 Apple 芯片。
 
 版本号显示在底部状态栏，更多菜单显示完整版本和构建号。发布时统一修改 `Resources/Info.plist` 的 `CFBundleShortVersionString` 和 `CFBundleVersion`；直接 `swift run` 时显示“开发版”。
 
@@ -12,6 +12,8 @@
 bash scripts/build-app.sh
 open "dist/Paste History.app"
 ```
+
+构建脚本分别编译 `arm64` 和 `x86_64`，合并为 Universal 应用，验证双架构和签名后生成 `dist/Paste-History-<版本>-universal.zip`，可直接发送给另一台 Mac 解压使用。v0.1.1 的旧包只包含构建机器的架构，在 Intel Mac 上无法运行；主目录保留 v0.1.2 的 macOS 14+ 通用版源码。macOS 13 兼容版 v0.1.3 独立保存在 `versions/macos13/`，运行 `bash versions/macos13/scripts/build-app.sh` 构建，产物位于该目录的 `dist/`；两个版本分别维护和打包。
 
 需要 Xcode Command Line Tools 和 Swift 6+。可把生成的应用拖到 Applications，建议固定路径后授予辅助功能权限。开发运行 `swift run`；测试运行 `bash scripts/test.sh`（不依赖 XCTest 或完整 Xcode）。
 
